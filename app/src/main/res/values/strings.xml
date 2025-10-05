@@ -1,0 +1,41 @@
+<!--
+  Copyright 2022 The Android Open Source Project
+  Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
+  in compliance with the License. You may obtain a copy of the License at
+  http://www.apache.org/licenses/LICENSE-2.0
+  Unless required by applicable law or agreed to in writing, software distributed under the License
+  is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
+  or implied. See the License for the specific language governing permissions and limitations under
+  the License.
+  -->
+<resources>
+    <string name="app_name">Insight</string>
+    <string name="navigation_drawer">Navigation Drawer</string>
+    <string name="close_drawer">閉じる</string>
+    <string name="tab_inbox">通知</string>
+    <string name="tab_article">ホーム</string>
+    <string name="tab_dm">トーク</string>
+    <string name="tab_groups">管理</string>
+
+    <string name="profile">プロフィール</string>
+    <string name="search">検索</string>
+    <string name="reply">返信する</string>
+    <string name="reply_all">すべてに返信する</string>
+
+    <string name="edit">編集</string>
+    <string name="refresh">更新</string>
+
+    <string name="empty_screen_title">Screen under construction</string>
+    <string name="empty_screen_title_1">ホーム画面</string>
+    <string name="empty_screen_title_2">管理画面</string>
+    <string name="empty_screen_subtitle">工事中</string>
+
+    <string name="back_button">戻る</string>
+    <string name="more_options_button">詳細</string>
+    <string name="messages">メッセージ</string>
+    <string name="four_hours_ago">４時間後</string>
+
+    <string name="search_emails">検索</string>
+    <string name="no_item_found">見つかりませんでした</string>
+    <string name="no_search_history">No search history</string>
+</resources>
