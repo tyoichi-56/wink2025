@@ -9,8 +9,8 @@
         <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
         <option name="modules">
           <set>
-            <option value="/media/mynvme/android/wink2025sample" />
-            <option value="/media/mynvme/android/wink2025sample/app" />
+            <option value="/media/mynvme/wink2025" />
+            <option value="/media/mynvme/wink2025/app" />
           </set>
         </option>
       </GradleProjectSettings>
