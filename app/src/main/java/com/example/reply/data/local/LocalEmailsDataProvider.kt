@@ -34,9 +34,23 @@ object LocalEmailsDataProvider {
             recipients = listOf(LocalAccountsDataProvider.getDefaultUserAccount()),
             subject = "入居者A　さまの定期検診のご案内",
             body = """
-              Your update, 0.1.1, is now live on the Play Store and available for your alpha users to start testing.
-              
-              Your alpha testers will be automatically notified. If you'd rather send them a link directly, go to your Google Play Console and follow the instructions for obtaining an open alpha testing link.
+                    ご家族様
+                    
+                    いつもお世話になっております。
+                    さて、ご入居されておりますA様の定期健康診断を、
+                    下記の日程で実施させていただくことになりました。
+                    
+                    【 日時 】
+                     2025年 11月 15日（土）
+                     午前 9:30 ～ 11:30
+                    
+                    【 場所 】
+                     施設内 1階 多目的ホール
+                    
+                     当日は、A様のご体調に配慮しながら進めてまいりますので、ご安心ください。
+                     ご不明な点がございましたら、お気軽に担当スタッフまでご連絡いただけますと幸いです。
+                    
+                     どうぞよろしくお願いいたします。
             """.trimIndent(),
             mailbox = MailboxType.TRASH,
             createdAt = "3 hours ago",

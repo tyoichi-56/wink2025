@@ -12,15 +12,15 @@
     <string name="app_name">Insight</string>
     <string name="navigation_drawer">Navigation Drawer</string>
     <string name="close_drawer">閉じる</string>
-    <string name="tab_inbox">通知</string>
+    <string name="tab_inbox">お知らせ</string>
     <string name="tab_article">ホーム</string>
     <string name="tab_dm">トーク</string>
     <string name="tab_groups">管理</string>
 
     <string name="profile">プロフィール</string>
     <string name="search">検索</string>
-    <string name="reply">返信する</string>
-    <string name="reply_all">すべてに返信する</string>
+    <string name="reply">返信</string>
+    <string name="reply_all">削除</string>
 
     <string name="edit">編集</string>
     <string name="refresh">更新</string>

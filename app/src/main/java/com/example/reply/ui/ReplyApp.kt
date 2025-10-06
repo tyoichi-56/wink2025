@@ -16,6 +16,8 @@
 
 package com.example.reply.ui
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.material3.Surface
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.material3.windowsizeclass.WindowSizeClass
@@ -31,6 +33,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.window.layout.DisplayFeature
 import androidx.window.layout.FoldingFeature
+import com.example.reply.ui.components.HomeScreenImpl
 import com.example.reply.ui.navigation.ReplyNavigationActions
 import com.example.reply.ui.navigation.ReplyNavigationWrapper
 import com.example.reply.ui.navigation.Route
@@ -47,6 +50,7 @@ private fun NavigationSuiteType.toReplyNavType() = when (this) {
     else -> ReplyNavigationType.BOTTOM_NAVIGATION
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun ReplyApp(
     windowSize: WindowSizeClass,
@@ -110,6 +114,7 @@ fun ReplyApp(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 private fun ReplyNavHost(
     navController: NavHostController,
@@ -139,7 +144,7 @@ private fun ReplyNavHost(
             )
         }
         composable<Route.Articles> {
-            EmptyComingSoon1()
+            HomeScreenImpl()
         }
         composable<Route.Groups> {
             EmptyComingSoon2()
