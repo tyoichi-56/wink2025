@@ -50,7 +50,6 @@ private fun NavigationSuiteType.toReplyNavType() = when (this) {
     else -> ReplyNavigationType.BOTTOM_NAVIGATION
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun ReplyApp(
     windowSize: WindowSizeClass,

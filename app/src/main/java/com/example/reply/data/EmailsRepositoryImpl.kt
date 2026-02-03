@@ -16,15 +16,53 @@
 
 package com.example.reply.data
 
+import com.example.reply.data.local.LocalAccountsDataProvider
 import com.example.reply.data.local.LocalEmailsDataProvider
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import io.ktor.client.*
+import io.ktor.client.call.*
+import io.ktor.client.engine.android.*
+import io.ktor.client.request.*
+import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.serialization.kotlinx.json.*
+import kotlinx.serialization.json.Json
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
 
 class EmailsRepositoryImpl : EmailsRepository {
+
+    private val client = HttpClient(Android) {
+        install(ContentNegotiation) {
+            json(Json { ignoreUnknownKeys = true })
+        }
+    }
 
     override fun getAllEmails(): Flow<List<Email>> = flow {
         emit(LocalEmailsDataProvider.allEmails)
     }
+
+    override fun fetchEmail(): Flow<Email> = flow {
+        while (true) {
+            //val body: Json = client.get("http://192.168.5./email").body()
+            val email = Email(
+                id = System.currentTimeMillis(),
+                sender = LocalAccountsDataProvider.getContactAccountByUid(9L),
+                recipients = listOf(LocalAccountsDataProvider.getDefaultUserAccount()),
+                subject = "緊急",
+                body = """
+                             入居者A さんが助けを呼んでいます！
+                """.trimIndent(),
+                createdAt = "now",)
+
+            emit(email)
+            delay(5000)
+        }
+
+    }.flowOn(Dispatchers.IO)
 
     override fun getCategoryEmails(category: MailboxType): Flow<List<Email>> = flow {
         val categoryEmails = LocalEmailsDataProvider.allEmails.filter { it.mailbox == category }

@@ -122,7 +122,10 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.window)
-
+    implementation("io.ktor:ktor-client-android:3.4.0") // Android用エンジン
+    implementation("io.ktor:ktor-client-content-negotiation:3.4.0") // JSON用
+    implementation("io.ktor:ktor-serialization-kotlinx-json:3.4.0")
+    
     androidTestImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.test.runner)

@@ -34,7 +34,7 @@ class ReplyHomeViewModel(private val emailsRepository: EmailsRepository = Emails
     val uiState: StateFlow<ReplyHomeUIState> = _uiState
 
     init {
-        observeEmails()
+        fetchEmail()
     }
 
     private fun observeEmails() {
@@ -66,6 +66,20 @@ class ReplyHomeViewModel(private val emailsRepository: EmailsRepository = Emails
         )
     }
 
+    private fun fetchEmail() {
+        viewModelScope.launch {
+            emailsRepository.fetchEmail()
+                .catch { ex ->
+                    _uiState.value = ReplyHomeUIState(error = ex.message)
+                }
+                .collect { email ->
+                    _uiState.value = _uiState.value.copy(
+                        emails = listOf(email) + _uiState.value.emails,
+                    )
+                }
+        }
+    }
+
     fun toggleSelectedEmail(emailId: Long) {
         val currentSelection = uiState.value.selectedEmails
         _uiState.value = _uiState.value.copy(
@@ -78,7 +92,7 @@ class ReplyHomeViewModel(private val emailsRepository: EmailsRepository = Emails
         _uiState.value = _uiState
             .value.copy(
                 isDetailOnlyOpen = false,
-                openedEmail = _uiState.value.emails.first(),
+                openedEmail = _uiState.value.emails.firstOrNull(),
             )
     }
 }
