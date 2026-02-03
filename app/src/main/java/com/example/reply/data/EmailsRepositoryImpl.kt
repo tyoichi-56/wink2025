@@ -29,9 +29,13 @@ import io.ktor.client.engine.android.*
 import io.ktor.client.request.*
 import io.ktor.client.plugins.contentnegotiation.*
 import io.ktor.serialization.kotlinx.json.*
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import kotlin.coroutines.resume
-import kotlin.coroutines.suspendCoroutine
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+
+@Serializable
+data class NotificationMessage(val subject: String, val body: String)
 
 class EmailsRepositoryImpl : EmailsRepository {
 
@@ -47,16 +51,18 @@ class EmailsRepositoryImpl : EmailsRepository {
 
     override fun fetchEmail(): Flow<Email> = flow {
         while (true) {
-            //val body: Json = client.get("http://192.168.5./email").body()
+            //val jsonString: String = client.get("http://192.168.5.4/notify").body()
+            //val message = Json.decodeFromString<NotificationMessage>(jsonString)
+            val message = Json.decodeFromString<NotificationMessage>("""{"subject":"!!!緊急!!!","body":"入居者A さんが助けを呼んでいます！"}""")
             val email = Email(
                 id = System.currentTimeMillis(),
                 sender = LocalAccountsDataProvider.getContactAccountByUid(9L),
                 recipients = listOf(LocalAccountsDataProvider.getDefaultUserAccount()),
-                subject = "緊急",
+                subject = message.subject,
                 body = """
-                             入居者A さんが助けを呼んでいます！
+                     ${message.body}
                 """.trimIndent(),
-                createdAt = "now",)
+                createdAt = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")))
 
             emit(email)
             delay(5000)
