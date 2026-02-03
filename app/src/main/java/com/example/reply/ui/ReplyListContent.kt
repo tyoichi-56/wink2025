@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
@@ -76,6 +77,13 @@ fun ReplyInboxScreen(
     }
 
     val emailLazyListState = rememberLazyListState()
+
+    LaunchedEffect(replyHomeUIState.emails.size) {
+        if (replyHomeUIState.emails.isNotEmpty()) {
+            // Scroll to the very first item (index 0)
+            emailLazyListState.animateScrollToItem(0)
+        }
+    }
 
     // TODO: Show top app bar over full width of app when in multi-select mode
 
